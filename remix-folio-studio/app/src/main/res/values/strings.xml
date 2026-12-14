@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Folio Studio</string>
+    <string name="nav_documents">Documents</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_tools">PDF Tools</string>
+    <string name="action_import">Import File</string>
+    <string name="action_new_doc">New</string>
+    <string name="action_save">Save</string>
+    <string name="action_export_pdf">Export PDF</string>
+    <string name="action_share">Share</string>
+    <string name="action_print">Print</string>
+    <string name="action_save_device">Save to Device</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="search_documents_hint">Search PDFs, docs, sheets…</string>
+    <string name="empty_documents_title">Your studio desk is clear</string>
+    <string name="empty_documents_subtitle">Create a PDF, Word document, Markdown note, spreadsheet, or import any file from your device.</string>
+    <string name="pdf_editor_title">PDF Editor</string>
+    <string name="doc_editor_title">Document Editor</string>
+    <string name="table_editor_title">Sheet Editor</string>
+    <string name="tools_hub_title">PDF Toolkit</string>
+    <string name="create_hub_title">Create Document</string>
+</resources>
