@@ -8,9 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: remix-folio-studio
     steps:
       - uses: actions/checkout@v4
 
@@ -19,7 +16,19 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Find project folder
+        run: |
+          G=$(find . -name gradlew -not -path "./.git/*" | head -n 1)
+          echo "gradlew location: $G"
+          if [ -z "$G" ]; then
+            echo "gradlew nahi mila. Repo ki files:"
+            find . -maxdepth 3 -not -path "./.git/*" | head -60
+            exit 1
+          fi
+          echo "PROJECT_DIR=$(dirname "$G")" >> $GITHUB_ENV
+
       - name: Create debug keystore
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
           keytool -genkeypair -v -keystore debug.keystore \
             -storepass android -alias androiddebugkey -keypass android \
@@ -27,6 +36,7 @@ jobs:
             -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Build debug APK
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -34,4 +44,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: folio-studio-apk
-          path: remix-folio-studio/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
